@@ -24,3 +24,7 @@ git -C ../webject-image diff
 ```
 
 Review new files as well as tracked changes. The export resets the editor and transcript by default. Other data and code may contain private information. Commit only the reviewed text image. Test a fresh import after merging changes. Keep each developer's working database, launch URL and approval file private.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
