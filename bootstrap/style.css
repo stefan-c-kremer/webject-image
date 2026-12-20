@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+:root{--ink:#1b2b43;--blue:#204cc1;--line:#c2ccd8;--mono:14px/24px ui-monospace,Menlo,monospace}
+body{margin:0;color:var(--ink);background:radial-gradient(#c9d2dc 0.75px,transparent 1px) 0 0/14px 14px,#eef2f6;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#162842;color:white}
+.top,main,#error{width:min(1060px,94%);margin:auto}
+.top,.tools,h2,.position,.transcript label,button,.tools label{display:flex;align-items:center}
+.top{height:66px;gap:13px}
+strong{font-weight:650}
+.top strong{font-size:21px;letter-spacing:-.7px}
+.image{border-left:1px solid #63728a;padding-left:16px;color:#c2d1e7}
+.status{margin-left:auto;font:13px ui-monospace,Menlo,monospace;display:flex;align-items:center;gap:9px}
+.status:before{content:"";width:8px;height:8px;background:#63e8bf;border-radius:50%}
+button{cursor:pointer;border:1px solid #a9b6c7;border-radius:6px;background:white;padding:9px 16px;color:inherit;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;gap:10px;box-shadow:0 1px 2px #192a4120}
+button:hover{background:#eef4ff;border-color:var(--blue)}
+button:active{transform:translateY(1px)}
+#help,.transcript button,form button{border:none;box-shadow:none;background:none;font-size:13px}
+#help{padding-right:0;color:#d4dff5}
+#help b{border:1px solid #93a4be;border-radius:50%;width:17px;font-size:12px}
+#help:hover{color:white}
+main{padding:clamp(18px,4vh,46px) 0 0}
+section{margin-bottom:24px;border:1px solid #9aabba;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 0 #ced6df,0 12px 32px #1b2b430c}
+h2{font-size:16px;letter-spacing:-.25px;margin:0;padding:14px 20px;background:#f7f9fc;border-bottom:1px solid var(--line);gap:20px}
+.rule{flex:1;background:repeating-linear-gradient(#c3cfdc 0 1px,transparent 1px 4px);height:13px}
+.frame{position:relative;height:clamp(235px,39vh,590px);background:white}
+.frame>*{position:absolute;inset:0;border:none;font:var(--mono);font-variant-ligatures:none;tab-size:4;margin:0;padding:16px 20px;white-space:pre;overflow:hidden}
+.numbers{width:58px;color:#77859a;text-align:right;padding-right:14px;border-right:1px solid #dfe5ec;background:#f6f8fb}
+.frame textarea,.highlight{left:58px;width:calc(100% - 58px)}
+textarea{resize:vertical;font:var(--mono);color:inherit}
+.frame textarea{background:transparent;color:transparent;caret-color:#162842;resize:none;overflow:auto;outline:0}
+.frame:focus-within{box-shadow:inset 0 0 0 2px #6387e5}
+textarea::selection{background:#80afff60}
+.comment{color:#60728b}
+.keyword{color:#6632b3}
+.string{color:#08745a}
+.position{justify-content:space-between;padding:7px 20px;color:#53657e;font:12px ui-monospace,Menlo,monospace;white-space:pre;border-top:1px solid #edf0f6}
+.tools{padding:14px 20px;background:#f5f7fb;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover{background:#103ba8}
+.play{font-size:11px}
+kbd{font:13px ui-monospace,Menlo,monospace;opacity:.8;margin-left:8px}
+.tools label{font-size:13px;gap:6px;margin-left:auto;cursor:pointer;color:#465876}
+input{accent-color:var(--blue);width:16px;height:16px}
+.transcript{background:#18283e;color:#f0f5ff;border-top:1px solid #0b1d35}
+.transcript label{height:43px;padding:0 20px;font-weight:600;font-size:14px;justify-content:space-between;border-bottom:1px solid #354660}
+.transcript button{color:#b3c7e8;padding-right:0}
+.transcript button:hover{color:white}
+.transcript textarea,.field textarea{display:block;width:100%;background:transparent;border:none;padding:14px 20px;height:clamp(120px,19vh,340px)}
+.transcript textarea{color:#a1ead5}
+.field label{display:block;padding:15px 20px 0}
+#error,dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#error{background:#fff4ef;color:#881a18;padding:16px;border:1px solid #da9c9b;max-height:32vh;overflow:auto;margin-bottom:20px}
+dialog{border:none;padding:24px;width:min(540px,94%);border-radius:10px;line-height:1.55;color:inherit}
+dialog::backdrop{background:#13223b70}
+dialog h2{font-size:21px;background:none;padding:0 0 12px}
+dialog pre{background:#eef3f9;padding:12px}
+form button{float:right;font-size:22px;padding:0 8px}
+@media(max-width:600px){.image,kbd{display:none}.frame>*{font-size:12px;padding:10px}.numbers{width:34px}.frame textarea,.highlight{left:34px;width:calc(100% - 34px)}.tools{padding:10px;gap:6px}.tools label{font-size:12px;margin:0}.tools button{padding:8px 10px}}

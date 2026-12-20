@@ -1,0 +1,12 @@
+.working/
+*.db
+*.db-*
+*.approvals.json
+*.image
+*.sqlite*
+*.pem
+*.key
+.env*
+.venv/
+__pycache__/
+.DS_Store
