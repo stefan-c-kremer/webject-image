@@ -1077,6 +1077,21 @@ $("#welcome-back").onclick=()=>previewDialog.close();
     if (description) add(text,"small",description);
     return line;
   }
+  function bytes(n) {
+    return n>=1073741824?(n/1073741824).toFixed(1)+" GiB":(n/1048576).toFixed(2)+" MiB";
+  }
+  function storage(parent,disks) {
+    parent.replaceChildren();
+    for(const disk of disks) {
+      const line=row(parent,disk.name,bytes(disk.free)+" free of "+bytes(disk.total));
+      line.dataset.level=disk.level;
+      const meter=add(line,"meter");
+      meter.max=disk.total;
+      meter.value=disk.used;
+      meter.setAttribute("aria-label",disk.name+" space used");
+      if(disk.level!=="ok") add(line,"strong",disk.level==="critical"?"Critically low space":"Low space");
+    }
+  }
   async function load(operation={action:"status"}) {
     clear();
     const id=epoch;
@@ -1085,6 +1100,21 @@ $("#welcome-back").onclick=()=>previewDialog.close();
     try {
       const data=await api(operation);
       if (epoch!==id || !panel.open) return;
+      if (data.review) {
+        const release=data.review;
+        note.textContent="Signature verified · Review expires in five minutes";
+        row(body,data.current+" → "+release.name,"SHA-256 · "+release.sha256);
+        add(body,"pre",release.notes);
+        storage(add(body,"div"),data.disks);
+        add(body,"p","Installation runs new application code, saves a recovery copy and briefly stops both services. If health checks fail, the server attempts to restore the previous version.");
+        const controls=add(body,"div","","server-tabs");
+        button(controls,"Cancel",()=>load());
+        button(controls,"Approve and install",()=>{
+          if(confirm("Install "+release.name+" on the live server now?"))
+            load({action:"deploy",ticket:data.ticket,package:operation.package});
+        });
+        return;
+      }
       if (data.accepted) {
         note.textContent="Request accepted. Services may briefly disconnect. Reopen this panel after sign-in to check the result.";
         timer=setTimeout(()=>load(),3000);
@@ -1105,6 +1135,19 @@ $("#welcome-back").onclick=()=>previewDialog.close();
         return;
       }
       note.textContent=data.busy?"Maintenance in progress. Refresh for updates.":"Hosted server · "+data.release;
+      if(data.disks) {
+        const summary=add(body,"div");
+        summary.setAttribute("aria-live","polite");
+        storage(summary,data.disks);
+        async function poll() {
+          try {
+            const update=await api({action:"storage"});
+            if(epoch===id) storage(summary,update.disks);
+          } catch { if(epoch===id) summary.textContent="Storage check unavailable. Refresh to retry."; }
+          if(epoch===id) timer=setTimeout(poll,60000);
+        }
+        timer=setTimeout(poll,60000);
+      }
       function action(line,label,verb,question,target) {
         const b=button(line,label,()=>{
           if (!confirm(question)) return;
@@ -1127,9 +1170,30 @@ $("#welcome-back").onclick=()=>previewDialog.close();
         action(row(content,"Restart services","Briefly interrupts the website and developer workspace."),"Restart","restart","Restart both Webjects services now?");
         add(content,"h3","Recent operations");
         if (!data.history.length) add(content,"p","No operations recorded yet.");
-        for (const entry of data.history) row(content,entry.action+" · "+entry.result,entry.date+" · "+entry.actor+(entry.target?" · "+entry.target:""));
+        for (const entry of data.history.slice(0,5)) row(content,entry.action+" · "+entry.result,entry.date+" · "+entry.actor+(entry.target?" · "+entry.target:""));
       });
       tab("Releases",()=>{
+        if(data.signedUploads) {
+          add(content,"h3","Deploy a signed release");
+          const input=add(content,"input");
+          input.type="file";
+          input.accept=".wrelease";
+          input.setAttribute("aria-label","Signed release");
+          const review=button(content,"Verify and review",async()=>{
+            const file=input.files[0];
+            if(!file || file.size>900000) {
+              note.textContent="Choose a signed .wrelease file up to 900,000 bytes.";
+              return;
+            }
+            try {
+              const bundle=JSON.parse(await file.text());
+              if(epoch===id) load({action:"review",ticket:data.ticket,package:bundle});
+            } catch { note.textContent="Unable to read this release file."; }
+          });
+          review.disabled=true;
+          input.onchange=()=>review.disabled=data.busy||!input.files.length;
+          add(content,"p","Select a .wrelease file signed on your development computer. Review does not change the website.");
+        }
         add(content,"p","Approved starter and runtime bundles. A switch creates a recovery backup and restarts both services.");
         if (!data.releases.length) add(content,"p","No additional releases approved.");
         for (const release of data.releases) {
@@ -1139,8 +1203,33 @@ $("#welcome-back").onclick=()=>previewDialog.close();
       });
       tab("Backups",()=>{
         action(row(content,"Live application database","Excludes sessions and private workspaces."),"Create backup","backup","Save a backup of the live application?");
-        for(const copy of data.backups) action(row(content,copy.date,copy.release+" · "+copy.id),"Restore","restore",
-          "Replace live data, accounts and permissions with the "+copy.date+" backup? Later changes will remain only in a recovery backup. Everyone will be signed out.",copy.id);
+        if(!data.backups.length) add(content,"p","No managed backups yet.");
+        else add(content,"p","Showing up to 500 recent copies on this server. The newest copy of each release is protected. Restore requires the matching release.");
+        for(const copy of data.backups) {
+          const line=row(content,copy.date+" · "+copy.release,[copy.id,copy.size!=null?bytes(copy.size):"",copy.protected?"Protected":""].filter(Boolean).join(" · "));
+          if(copy.size!=null) action(line,"Verify","verify","Check this backup against its saved checksum?",copy.id);
+          if(copy.compatible!==false) action(line,"Restore","restore",
+            "Replace live data, accounts and permissions with the "+copy.date+" backup? Later changes will remain only in a recovery backup. Everyone will be signed out.",copy.id);
+          if(copy.protected===false) action(line,"Delete","delete","Permanently delete "+copy.release+" backup "+copy.id+"? This cannot be undone.",copy.id);
+        }
+      });
+      tab("History",()=>{
+        add(content,"h3","Deployment history");
+        add(content,"p","Most recent 200 events, newest first. An accepted operation may still be running.");
+        const list=add(content,"div");
+        const render=all=>{
+          list.replaceChildren();
+          for(const entry of data.history) {
+            if(!all&&!["deploy","install","rollback"].includes(entry.action)) continue;
+            row(list,entry.action+" · "+entry.result,[entry.date,entry.actor,entry.from,entry.target].filter(Boolean).join(" · "));
+          }
+          if(!list.children.length) add(list,"p","No matching events.");
+        };
+        const filter=add(content,"div","","server-tabs");
+        content.insertBefore(filter,list);
+        button(filter,"Deployments",()=>render(false));
+        button(filter,"All operations",()=>render(true));
+        render(false);
       });
       tab("Logs",()=>{
         add(content,"p","Recent service events. Application output and request contents are excluded.");
