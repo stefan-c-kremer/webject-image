@@ -1,0 +1,524 @@
+{
+  "format": "webjects-image-1",
+  "nodes": {
+    "098a22e2983d412bb73842bcc88bfd5c": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "2086c9d1049742fc9558271e63e2abb4"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Python"
+        },
+        {
+          "key": "value",
+          "value": "# Select a line to run it, or run the whole workspace.\nprint(\"Hello from Webjects!\")\nprint(\"Classes:\", \", \".join(classes))\n\n# Try selecting the expression below and choosing Print it.\nclasses.Button.render.source\n"
+        }
+      ],
+      "owner": [
+        "4d6b87b3ec814a219107cbf5b0b128d9",
+        "editor"
+      ]
+    },
+    "10226f86eb464d12aa7db0402023279d": {
+      "body": {},
+      "fields": [
+        {
+          "key": "welcomePage",
+          "value": {
+            "kind": "object",
+            "ref": "672538b7b3664413bd06131bd2b0c3af"
+          }
+        }
+      ],
+      "owner": [
+        "root",
+        "application"
+      ]
+    },
+    "1bc3cda96053475ea7683a97ca0da14d": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "Page"
+        },
+        {
+          "key": "__pyrsisto_base__",
+          "value": {
+            "kind": "class",
+            "ref": "fda5384824bb4ee29eed40677e74e1d2"
+          }
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "Page"
+      ]
+    },
+    "2086c9d1049742fc9558271e63e2abb4": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "TextArea"
+        },
+        {
+          "key": "__pyrsisto_base__",
+          "value": {
+            "kind": "class",
+            "ref": "7e17834d9c6e4b0a83723a10b5e32142"
+          }
+        },
+        {
+          "key": "readonly",
+          "value": false
+        },
+        {
+          "key": "value",
+          "value": ""
+        },
+        {
+          "file": "methods/classes.TextArea.render.py",
+          "key": "render"
+        },
+        {
+          "file": "methods/classes.TextArea.input.py",
+          "key": "input"
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "TextArea"
+      ]
+    },
+    "30d97cfc40fb45b697047f4f5cf6ff84": {
+      "body": {},
+      "fields": [
+        {
+          "key": "Webject",
+          "value": {
+            "kind": "class",
+            "ref": "7e17834d9c6e4b0a83723a10b5e32142"
+          }
+        },
+        {
+          "key": "Container",
+          "value": {
+            "kind": "class",
+            "ref": "fda5384824bb4ee29eed40677e74e1d2"
+          }
+        },
+        {
+          "key": "Panel",
+          "value": {
+            "kind": "class",
+            "ref": "c9052d2caf044a55bc753d1d6900af38"
+          }
+        },
+        {
+          "key": "Page",
+          "value": {
+            "kind": "class",
+            "ref": "1bc3cda96053475ea7683a97ca0da14d"
+          }
+        },
+        {
+          "key": "TextArea",
+          "value": {
+            "kind": "class",
+            "ref": "2086c9d1049742fc9558271e63e2abb4"
+          }
+        },
+        {
+          "key": "Button",
+          "value": {
+            "kind": "class",
+            "ref": "60d23df0ff424d1ba3ddda134fa89239"
+          }
+        }
+      ],
+      "owner": [
+        "root",
+        "classes"
+      ]
+    },
+    "31146e5a66d444b993c0803306edd525": {
+      "body": {},
+      "fields": [
+        {
+          "key": "starter",
+          "value": "# Select a line to run it, or run the whole workspace.\nprint(\"Hello from Webjects!\")\nprint(\"Classes:\", \", \".join(classes))\n\n# Try selecting the expression below and choosing Print it.\nclasses.Button.render.source\n"
+        },
+        {
+          "file": "methods/system.tree.py",
+          "key": "tree"
+        },
+        {
+          "file": "methods/system.render.py",
+          "key": "render"
+        },
+        {
+          "file": "methods/system.dispatch.py",
+          "key": "dispatch"
+        },
+        {
+          "file": "methods/system.evaluate.py",
+          "key": "evaluate"
+        },
+        {
+          "file": "methods/system.respond.py",
+          "key": "respond"
+        },
+        {
+          "file": "methods/system.inspectObject.py",
+          "key": "inspectObject"
+        }
+      ],
+      "owner": [
+        "root",
+        "system"
+      ]
+    },
+    "4a9f6d5f6a674d6489fa72a26f6f4ace": {
+      "body": {},
+      "fields": [
+        {
+          "file": "index.html",
+          "key": "html"
+        },
+        {
+          "file": "style.css",
+          "key": "css"
+        },
+        {
+          "file": "desktop.js",
+          "key": "script"
+        }
+      ],
+      "owner": [
+        "root",
+        "browser"
+      ]
+    },
+    "4c8206126c1c43dda7ef9ce99802eedc": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "60d23df0ff424d1ba3ddda134fa89239"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Print it"
+        },
+        {
+          "file": "methods/desktop.workspace.evaluate.onclick.py",
+          "key": "onclick"
+        }
+      ],
+      "owner": [
+        "4d6b87b3ec814a219107cbf5b0b128d9",
+        "evaluate"
+      ]
+    },
+    "4d6b87b3ec814a219107cbf5b0b128d9": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "c9052d2caf044a55bc753d1d6900af38"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Workspace"
+        },
+        {
+          "key": "editor",
+          "value": {
+            "kind": "member",
+            "ref": "098a22e2983d412bb73842bcc88bfd5c"
+          }
+        },
+        {
+          "key": "execute",
+          "value": {
+            "kind": "member",
+            "ref": "bcfdba0b9ff24c93a6aab42b1a72420b"
+          }
+        },
+        {
+          "key": "evaluate",
+          "value": {
+            "kind": "member",
+            "ref": "4c8206126c1c43dda7ef9ce99802eedc"
+          }
+        },
+        {
+          "key": "output",
+          "value": {
+            "kind": "member",
+            "ref": "70ec3ed59ff44691baa20cf889c0e0ad"
+          }
+        }
+      ],
+      "owner": [
+        "ebd2754e9bae47d19c16f2d89c6f2ed6",
+        "workspace"
+      ]
+    },
+    "60d23df0ff424d1ba3ddda134fa89239": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "Button"
+        },
+        {
+          "key": "__pyrsisto_base__",
+          "value": {
+            "kind": "class",
+            "ref": "7e17834d9c6e4b0a83723a10b5e32142"
+          }
+        },
+        {
+          "file": "methods/classes.Button.render.py",
+          "key": "render"
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "Button"
+      ]
+    },
+    "672538b7b3664413bd06131bd2b0c3af": {
+      "body": {},
+      "fields": [
+        {
+          "key": "heading",
+          "value": "Welcome"
+        },
+        {
+          "key": "message",
+          "value": ""
+        }
+      ],
+      "owner": [
+        "10226f86eb464d12aa7db0402023279d",
+        "welcomePage"
+      ]
+    },
+    "70ec3ed59ff44691baa20cf889c0e0ad": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "2086c9d1049742fc9558271e63e2abb4"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Transcript"
+        },
+        {
+          "key": "readonly",
+          "value": true
+        },
+        {
+          "key": "value",
+          "value": "Ready."
+        }
+      ],
+      "owner": [
+        "4d6b87b3ec814a219107cbf5b0b128d9",
+        "output"
+      ]
+    },
+    "7e17834d9c6e4b0a83723a10b5e32142": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "Webject"
+        },
+        {
+          "key": "visible",
+          "value": true
+        },
+        {
+          "key": "text",
+          "value": ""
+        },
+        {
+          "file": "methods/classes.Webject.__init__.py",
+          "key": "__init__"
+        },
+        {
+          "file": "methods/classes.Webject.hide.py",
+          "key": "hide"
+        },
+        {
+          "file": "methods/classes.Webject.show.py",
+          "key": "show"
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "Webject"
+      ]
+    },
+    "bcfdba0b9ff24c93a6aab42b1a72420b": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "60d23df0ff424d1ba3ddda134fa89239"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Do it"
+        },
+        {
+          "file": "methods/desktop.workspace.execute.onclick.py",
+          "key": "onclick"
+        }
+      ],
+      "owner": [
+        "4d6b87b3ec814a219107cbf5b0b128d9",
+        "execute"
+      ]
+    },
+    "c9052d2caf044a55bc753d1d6900af38": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "Panel"
+        },
+        {
+          "key": "__pyrsisto_base__",
+          "value": {
+            "kind": "class",
+            "ref": "fda5384824bb4ee29eed40677e74e1d2"
+          }
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "Panel"
+      ]
+    },
+    "ebd2754e9bae47d19c16f2d89c6f2ed6": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_class__",
+          "value": {
+            "kind": "class",
+            "ref": "1bc3cda96053475ea7683a97ca0da14d"
+          }
+        },
+        {
+          "key": "text",
+          "value": "Webjects"
+        },
+        {
+          "key": "workspace",
+          "value": {
+            "kind": "member",
+            "ref": "4d6b87b3ec814a219107cbf5b0b128d9"
+          }
+        }
+      ],
+      "owner": [
+        "root",
+        "desktop"
+      ]
+    },
+    "fda5384824bb4ee29eed40677e74e1d2": {
+      "body": {},
+      "fields": [
+        {
+          "key": "__pyrsisto_name__",
+          "value": "Container"
+        },
+        {
+          "key": "__pyrsisto_base__",
+          "value": {
+            "kind": "class",
+            "ref": "7e17834d9c6e4b0a83723a10b5e32142"
+          }
+        },
+        {
+          "file": "methods/classes.Container.render.py",
+          "key": "render"
+        }
+      ],
+      "owner": [
+        "30d97cfc40fb45b697047f4f5cf6ff84",
+        "Container"
+      ]
+    },
+    "root": {
+      "body": {},
+      "fields": [
+        {
+          "key": "application",
+          "value": {
+            "kind": "object",
+            "ref": "10226f86eb464d12aa7db0402023279d"
+          }
+        },
+        {
+          "key": "classes",
+          "value": {
+            "kind": "object",
+            "ref": "30d97cfc40fb45b697047f4f5cf6ff84"
+          }
+        },
+        {
+          "key": "desktop",
+          "value": {
+            "kind": "member",
+            "ref": "ebd2754e9bae47d19c16f2d89c6f2ed6"
+          }
+        },
+        {
+          "key": "format_version",
+          "value": 1
+        },
+        {
+          "key": "system",
+          "value": {
+            "kind": "object",
+            "ref": "31146e5a66d444b993c0803306edd525"
+          }
+        },
+        {
+          "key": "browser",
+          "value": {
+            "kind": "object",
+            "ref": "4a9f6d5f6a674d6489fa72a26f6f4ace"
+          }
+        }
+      ]
+    }
+  },
+  "pyrsisto_commit": "5d27029389a77274edb86128eb69befdf9a64f90"
+}

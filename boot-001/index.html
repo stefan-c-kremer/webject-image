@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webjects · Local desktop</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/desktop.js"></script>
+</head>
+<body>
+<header><div class="top">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2 10L16 2 30 10 16 18Z" fill="#78aaff"/>
+<path d="M2 15L16 23 30 15M2 21L16 29 30 21" stroke="#fff" stroke-width="3"/>
+</svg>
+<strong id="brand">Webjects</strong><span class="image">boot-001</span>
+<span class="status" id="status" role="status">Connecting</span>
+<button id="inspect">Inspect</button>
+<button id="help" title="Workspace help">Help <b>?</b></button>
+</div></header>
+<main id="desk"></main><pre id="error" role="alert" hidden></pre>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Workspace help</h2>
+<p>This private desktop runs Python with your local account’s permissions. Keep its launch URL private.</p>
+<p><strong>Do it</strong> runs selected statements or the entire editor. <strong>Print it</strong> evaluates one expression. Use Ctrl or ⌘ with Enter to run, adding Shift to print.</p>
+<p>Each run starts with fresh Python names. Save lasting changes on <code>desktop</code>, <code>application</code> or <code>classes</code>. Successful Workspace runs save the editor and transcript. Reload to discard unsent text.</p>
+<p>Try selecting one expression at a time and choosing Print it.</p>
+<pre>dir(desktop.workspace)
+classes.Button.render.source
+desktop.workspace.execute.onclick.source</pre>
+<p>Use <code>Method(source)</code> to attach behaviour. Only enable <strong>Trust method edits</strong> for code you have reviewed. Approval applies to the next run in this working copy.</p>
+</dialog>
+<dialog id="inspector" aria-labelledby="inspector-title">
+<div class="inspect-head"><h2 id="inspector-title">Object inspector</h2>
+<button id="refresh-object">Refresh</button><button id="close-inspector">Close</button></div>
+<nav aria-label="Object path"></nav>
+<div class="object-info"></div>
+<input id="filter-fields" aria-label="Filter fields" placeholder="Filter fields and methods" type="search">
+<div class="object-details" aria-live="polite"></div>
+</dialog>
+</body></html>

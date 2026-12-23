@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webjects · Local desktop</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/desktop.js"></script>
+</head>
+<body>
+<header><div class="top">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2 10L16 2 30 10 16 18Z" fill="#78aaff"/>
+<path d="M2 15L16 23 30 15M2 21L16 29 30 21" stroke="#fff" stroke-width="3"/>
+</svg>
+<strong id="brand">Webjects</strong><span class="image">academic-003</span>
+<span class="status" id="status" role="status">Connecting</span>
+<button id="welcome-open" data-content="welcomePage" data-fields="heading message">Welcome page</button>
+<button data-content="cookieDisclosure" data-fields="summary heading message">Cookie disclosure</button>
+<button id="course-open">Course</button>
+<button id="site-open">Website</button>
+<button id="inspect">Inspect</button>
+<button id="help" title="Workspace help">Help <b>?</b></button>
+</div></header>
+<main id="desk"></main><pre id="error" role="alert" hidden></pre>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Workspace help</h2>
+<p>This private desktop runs Python with your local account’s permissions. Keep its launch URL private.</p>
+<p><strong>Do it</strong> runs selected statements or the entire editor. <strong>Print it</strong> evaluates one expression. Use Ctrl or ⌘ with Enter to run, adding Shift to print.</p>
+<p>Each run starts with fresh Python names. Save lasting changes on <code>desktop</code>, <code>application</code> or <code>classes</code>. Successful Workspace runs save the editor and transcript. Reload to discard unsent text.</p>
+<p>Try selecting one expression at a time and choosing Print it.</p>
+<pre>dir(desktop.workspace)
+classes.Button.render.source
+desktop.workspace.execute.onclick.source</pre>
+<p>Use <code>Method(source)</code> to attach behaviour. Only enable <strong>Trust method edits</strong> for code you have reviewed. Approval applies to the next run in this working copy.</p>
+</dialog>
+<dialog id="inspector" aria-labelledby="inspector-title">
+<div class="inspect-head">
+<button id="back-object" class="primary"><span aria-hidden="true">←</span><span>Back to Workspace</span></button>
+<h2 id="inspector-title">Object inspector</h2>
+<button id="refresh-object">Refresh</button></div>
+<nav aria-label="Object path"></nav>
+<div class="object-info"></div>
+<input id="filter-fields" aria-label="Filter fields" placeholder="Filter fields and methods" type="search">
+<div class="object-details" aria-live="polite"></div>
+</dialog>
+<dialog id="welcome-preview" aria-labelledby="welcome-title">
+<h2 id="welcome-title">Private preview</h2>
+<div id="welcome-body"></div>
+<button id="welcome-back">Back to Inspector</button>
+</dialog>
+<template id="edit-template">
+<div class="value-editor">
+<div class="edit-scope"></div>
+<label id="method-warning" hidden><input type="checkbox" id="trust-source"> I reviewed and trust this method. It can run Python with my local permissions.</label>
+<div id="edit-error" role="alert"></div>
+<div class="edit-actions"><small></small><button id="cancel-edit">Cancel</button><button class="primary" id="save-edit">Save</button></div>
+</div>
+</template>
+<dialog id="member-dialog" aria-labelledby="member-title">
+<form id="member-form">
+<h2 id="member-title"></h2>
+<p id="member-location"></p>
+<div id="member-create">
+<label>Name<input id="member-name" type="text" autocomplete="off" spellcheck="false" placeholder="Python identifier"></label>
+<label id="kind-label">Field type<select id="member-kind">
+<option value="str">Text</option><option value="int">Integer</option><option value="float">Float</option><option value="bool">Boolean</option>
+</select></label>
+<div id="value-label"><label for="member-value">Initial value</label><textarea id="member-value" autocapitalize="off" spellcheck="false"></textarea></div>
+<label id="bool-label">Initial value<select id="member-bool"><option>True</option><option>False</option></select></label>
+<label id="member-warning"><input type="checkbox" id="member-trust"> I reviewed and trust this method. It can run Python with my local permissions.</label>
+</div>
+<div id="member-delete">
+<pre></pre>
+<p>This removes the definition from the image. You can’t undo this in the Inspector.</p>
+</div>
+<div role="alert" id="member-error"></div>
+<div class="edit-actions"><button type="button" id="member-cancel">Cancel</button><button type="submit" id="member-submit"></button></div>
+</form>
+</dialog>
+<dialog id="doc-dialog" aria-labelledby="doc-title">
+<h2 id="doc-title">Add docstring</h2>
+<label for="doc-text">Documentation</label>
+<p>Start with a short summary. After a blank line, describe parameters, return values or examples. Webjects adds the Python quotes.</p>
+<textarea id="doc-text" placeholder="Describe what the method does." autocapitalize="off"></textarea>
+<p>Changes stay in the method draft until you save it.</p>
+<div id="doc-error" role="alert"></div>
+<div class="edit-actions"><button id="cancel-doc">Cancel</button><button class="primary" id="apply-doc">Apply to draft</button></div>
+</dialog>
+<dialog id="publisher" aria-labelledby="site-heading">
+<div class="site-head"><h2 id="site-heading">Website</h2><button id="site-close">Back to Workspace</button></div>
+<div class="site-grid">
+<aside>
+<label>Site name<input id="site-name" maxlength="80"></label>
+<h3>Pages</h3>
+<div id="site-pages"></div>
+<button id="site-new">+ New page</button>
+</aside>
+<div id="site-editor">
+<label>Page title<input id="site-title" maxlength="100"></label>
+<label>Page address<input id="site-slug" maxlength="64" placeholder="about-us"></label>
+<label>Body<textarea id="site-body" maxlength="20000" rows="9"></textarea></label>
+<small>Separate paragraphs with a blank line. Start a heading with ## and a space.</small>
+<label id="site-include"><input id="site-included" type="checkbox"> Include in the visitor site</label>
+<div class="site-actions"><span id="site-state" role="status"></span><button id="site-reset">Discard changes</button><button class="primary" id="site-save">Save page</button></div>
+</div>
+</div>
+<div id="site-error" role="alert"></div>
+<div id="site-release"><div><strong>Visitor site</strong>
+<p id="site-count"></p><small>Preview stays on this computer. Download the website ZIP to publish on your host.</small></div>
+<button id="site-preview">Preview site</button><button id="site-download" class="primary">Download website</button></div>
+<a id="site-link" target="_blank" rel="noopener noreferrer" hidden>Open HTTPS preview ↗</a>
+</dialog>
+<dialog id="course-start" aria-labelledby="course-title">
+<h2 id="course-title">Course portal</h2>
+<p>Explore courses and terms with fictional accounts. Open Instructor → Course roster to edit roles or preview another account. Use test data only. The deployed course supports verified university LDAP sign-in or an SSO gateway. Never enter a university password in this simulation.</p>
+<form id="course-setup" hidden>
+<label>Course name<input name="title" required maxlength="100" placeholder="Introduction to programming"></label>
+<button class="primary">Create test course</button>
+</form>
+<p role="alert" id="course-error"></p>
+<div id="course-links"></div>
+<button id="course-close">Back to Workspace</button>
+</dialog>
+</body></html>
